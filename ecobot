@@ -1,0 +1,17 @@
+import telebot
+import random,os
+bot=telebot.TeleBot('')
+
+@bot.message_handler(commands=['random_mem'])
+def random_mem(message):
+    listmem = os.listdir('images')
+    random_mem = random.choice(listmem) # "2.jpeg"
+    with open(f"images/{random_mem}", 'rb') as f:
+        bot.send_photo(message.chat.id, f)
+
+@bot.message_handler(commands=['animal_mem'])
+def animal_mem(message):
+    listmem = os.listdir('animals')
+    random_mem = random.choice(listmem) # "2.jpeg"
+    with open(f"animals/{random_mem}", 'rb') as f:
+        bot.send_photo(message.chat.id, f)
